@@ -35,9 +35,9 @@ export default function JobTypeFilter() {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: COLORS.white,
-    padding: 15,
-    borderRadius: 25,
-    marginVertical: 10,
+    padding: 14,
+    borderRadius: 24,
+    marginVertical: 1,
   },
   title: {
     fontFamily: FONTS.bold,

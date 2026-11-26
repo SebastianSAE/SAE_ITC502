@@ -16,10 +16,10 @@ export const FONTS = {
 };
 
 export const SIZES = {
-  heading: 24,
-  subheading: 18,
-  body: 16,
-  small: 14,
+  heading: 22,
+  subheading: 16,
+  body: 14,
+  small: 12,
 };
 
 export const STYLES = StyleSheet.create({
@@ -96,5 +96,11 @@ export const STYLES = StyleSheet.create({
   gap: 12,
   },
 
+  divider: {
+  height: 1,
+  backgroundColor: COLORS.whitegray,
+  width: '100%',
+  marginVertical: 10,
+},
 
 });

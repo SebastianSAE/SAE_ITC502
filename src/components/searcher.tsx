@@ -1,25 +1,42 @@
+
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+
 import { COLORS, FONTS, SIZES } from '../constants/uiDesign';
+import { RootStackParamList } from '../navigation/appNavigator';
 
 type Props = {
   placeholder: string;
+  destination: keyof RootStackParamList;
 };
 
-export default function Searcher({ placeholder }: Props) {
+export default function Searcher({ placeholder, destination }: Props) {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
+  const handleSearch = () => {
+    navigation.navigate(destination);
+  };
+
   return (
     <View style={styles.container}>
       <TextInput
         style={styles.input}
         placeholder={placeholder}
         placeholderTextColor={COLORS.blackgray}
+        returnKeyType="search"
+        onSubmitEditing={handleSearch}
       />
 
-      <Ionicons
-        name="search"
-        size={22}
-        color={COLORS.blackgray}
-      />
+      <Pressable onPress={handleSearch} hitSlop={10}>
+        <Ionicons
+          name="search"
+          size={22}
+          color={COLORS.blackgray}
+        />
+      </Pressable>
     </View>
   );
 }
@@ -29,7 +46,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     borderRadius: 30,
     paddingHorizontal: 15,
-    height: 60,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -38,6 +54,6 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.regular,
     fontSize: SIZES.body,
     color: COLORS.black,
-    paddingVertical: 10,
+    paddingVertical: 12,
   },
 });

@@ -69,9 +69,9 @@ export default function JobOptions({ name, options }: Props) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.white,
-    padding: 16,
-    borderRadius: 12,
-    marginBottom: 12,
+    padding: 11,
+    borderRadius: 14,
+    marginBottom: 10,
   },
   cardHeader: {
     flexDirection: 'row',

@@ -38,8 +38,8 @@ export default function SalaryFilter() {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: COLORS.white,
-    padding: 15,
-    borderRadius: 25,
+    padding: 14,
+    borderRadius: 24,
     marginVertical: 10,
   },
   title: {

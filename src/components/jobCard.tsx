@@ -1,6 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Image, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Image,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+
 import { COLORS, FONTS, SIZES, STYLES } from '../constants/uiDesign';
 
 type Props = {
@@ -26,31 +35,43 @@ export default function JobCard({
 
   return (
     <>
-        <Pressable
+      <Pressable
         style={styles.card}
         onPress={() => setVisible(true)}
-        >
+      >
         <View style={STYLES.imageHeader}>
-            <Image source={icon} style={styles.companyIcon} />
+          <Image source={icon} style={styles.companyIcon} />
 
-            <View style={{ flex: 1 }}>
+          <View style={{ flex: 1 }}>
             <Text style={styles.title}>{title}</Text>
             <Text style={styles.text}>{company}</Text>
-            </View>
+          </View>
         </View>
 
-        <Text style={styles.text}>-----------------------------------------------</Text>
-        <Text style={styles.salary}>{jobtype} · {salary}  </Text>
-        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-            <Ionicons name="location-outline" size={20}></Ionicons>
-            <Text style={styles.text}>{location}</Text>
-        </View>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Text style={styles.hint}>Tap to see details</Text>
-            <Ionicons name="bookmark-outline" size={28}></Ionicons>
-        </View>
-        </Pressable>
+        <View style={STYLES.divider} />
 
+        <Text style={styles.salary}>
+          {jobtype} · {salary}
+        </Text>
+
+        {/* Location */}
+        <View style={styles.locationContainer}>
+          <Ionicons
+            name="navigate-circle-outline"
+            size={20}
+            color={COLORS.blackgray}
+          />
+          <Text style={styles.text}>{location}</Text>
+        </View>
+
+        {/* Card footer */}
+        <View style={styles.cardFooter}>
+          <Text style={styles.hint}>Tap to see details</Text>
+          <Ionicons name="bookmark-outline" size={28} />
+        </View>
+      </Pressable>
+
+      {/* Job details modal */}
       <Modal
         visible={visible}
         transparent
@@ -59,13 +80,23 @@ export default function JobCard({
       >
         <View style={styles.overlay}>
           <View style={styles.modal}>
-            <Text style={styles.title}>{title}</Text>
-            <Text style={styles.text}>{company} · {location}</Text>
-            <Text style={styles.salary}>{salary}</Text>
 
-            <Text style={styles.description}>
-              {description}
-            </Text>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.modalContent}
+            >
+              <Text style={styles.title}>{title}</Text>
+
+              <Text style={styles.text}>
+                {company} · {location}
+              </Text>
+
+              <Text style={styles.salary}>{salary}</Text>
+
+              <Text style={styles.description}>
+                {description}
+              </Text>
+            </ScrollView>
 
             <Pressable
               style={styles.closeButton}
@@ -73,6 +104,7 @@ export default function JobCard({
             >
               <Text style={styles.closeText}>Close</Text>
             </Pressable>
+
           </View>
         </View>
       </Modal>
@@ -84,8 +116,8 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.card,
     padding: 16,
-    borderRadius: 12,
-    marginBottom: 12,
+    borderRadius: 14,
+    marginBottom: 10,
   },
   title: {
     fontFamily: FONTS.bold,
@@ -96,19 +128,30 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.regular,
     fontSize: SIZES.body,
     color: COLORS.blackgray,
-    marginTop: 5,
+    marginTop: 4,
   },
   salary: {
     fontFamily: FONTS.medium,
     fontSize: SIZES.body,
     color: COLORS.black,
-    marginTop: 10,
+    marginTop: 4,
   },
   hint: {
     fontFamily: FONTS.regular,
-    fontSize: SIZES.body,
+    fontSize: SIZES.small,
     color: COLORS.blackgray,
-    marginTop: 8,
+    marginTop: 6,
+  },
+  locationContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 4,
+  },
+  cardFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   overlay: {
     flex: 1,
@@ -120,6 +163,10 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     padding: 20,
     borderRadius: 15,
+    maxHeight: '85%',
+  },
+  modalContent: {
+    paddingBottom: 10,
   },
   description: {
     fontFamily: FONTS.regular,
@@ -133,19 +180,17 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 10,
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 10,
   },
   closeText: {
     color: COLORS.white,
     fontFamily: FONTS.medium,
     fontSize: SIZES.body,
   },
-
-
-companyIcon: {
-  width: 45,
-  height: 45,
-  resizeMode: 'contain',
-  borderRadius: 8,
-},
+  companyIcon: {
+    width: 45,
+    height: 45,
+    resizeMode: 'contain',
+    borderRadius: 8,
+  },
 });
