@@ -1,11 +1,9 @@
-
-import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-
+import { StyleSheet, TextInput, View } from 'react-native';
 import { COLORS, FONTS, SIZES } from '../constants/uiDesign';
 import { RootStackParamList } from '../navigation/appNavigator';
+import IconNavigation from './iconNavigation';
 
 type Props = {
   placeholder: string;
@@ -13,13 +11,12 @@ type Props = {
 };
 
 export default function Searcher({ placeholder, destination }: Props) {
+  
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
-  const handleSearch = () => {
-    navigation.navigate(destination);
-  };
-
+  const handleSearch = () => navigation.navigate(destination);
+  
   return (
     <View style={styles.container}>
       <TextInput
@@ -30,13 +27,11 @@ export default function Searcher({ placeholder, destination }: Props) {
         onSubmitEditing={handleSearch}
       />
 
-      <Pressable onPress={handleSearch} hitSlop={10}>
-        <Ionicons
-          name="search"
-          size={22}
-          color={COLORS.blackgray}
-        />
-      </Pressable>
+      <IconNavigation
+        icon="search"
+        destination={destination}
+        size={22}
+      />
     </View>
   );
 }

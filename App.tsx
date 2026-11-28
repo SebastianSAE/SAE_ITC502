@@ -1,11 +1,7 @@
-import {
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_700Bold,
-} from '@expo-google-fonts/inter';
+import { Inter_400Regular, Inter_500Medium, Inter_700Bold } from '@expo-google-fonts/inter';
 import { NavigationContainer } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
-
+import { SavedJobsProvider } from './src/config/savedJobsContext';
 import AppNavigator from './src/navigation/appNavigator';
 
 export default function App() {
@@ -20,8 +16,10 @@ export default function App() {
   }
 
   return (
-    <NavigationContainer>
-      <AppNavigator />
-    </NavigationContainer>
+    <SavedJobsProvider>
+      <NavigationContainer>
+        <AppNavigator />
+      </NavigationContainer>
+    </SavedJobsProvider>
   );
 }

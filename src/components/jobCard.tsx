@@ -1,18 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import {
-  Image,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSavedJobs } from '../config/savedJobsContext';
 import { COLORS, FONTS, SIZES, STYLES } from '../constants/uiDesign';
 
 type Props = {
+  id: string;
   title: string;
   company: string;
   jobtype: string;
@@ -23,6 +16,7 @@ type Props = {
 };
 
 export default function JobCard({
+  id,
   title,
   company,
   jobtype,
@@ -32,6 +26,23 @@ export default function JobCard({
   icon,
 }: Props) {
   const [visible, setVisible] = useState(false);
+
+  const { toggleSavedJob, isJobSaved } = useSavedJobs();
+
+  const saved = isJobSaved(id);
+
+  const handleSave = () => {
+    toggleSavedJob({
+      id,
+      title,
+      company,
+      jobtype,
+      location,
+      salary,
+      description,
+      icon,
+    });
+  };
 
   return (
     <>
@@ -67,7 +78,20 @@ export default function JobCard({
         {/* Card footer */}
         <View style={styles.cardFooter}>
           <Text style={styles.hint}>Tap to see details</Text>
-          <Ionicons name="bookmark-outline" size={28} />
+
+          <Pressable
+            onPress={(event) => {
+              event.stopPropagation();
+              handleSave();
+            }}
+            hitSlop={10}
+          >
+            <Ionicons
+              name={saved ? 'bookmark' : 'bookmark-outline'}
+              size={28}
+              color={saved ? COLORS.black : COLORS.blackgray}
+            />
+          </Pressable>
         </View>
       </Pressable>
 
@@ -80,7 +104,6 @@ export default function JobCard({
       >
         <View style={styles.overlay}>
           <View style={styles.modal}>
-
             <ScrollView
               showsVerticalScrollIndicator={false}
               contentContainerStyle={styles.modalContent}
@@ -104,7 +127,6 @@ export default function JobCard({
             >
               <Text style={styles.closeText}>Close</Text>
             </Pressable>
-
           </View>
         </View>
       </Modal>

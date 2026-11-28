@@ -1,7 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Image, Text, View } from 'react-native';
 import { STYLES } from '../constants/uiDesign';
 import { RootStackParamList } from '../navigation/appNavigator';
+import IconNavigation from './iconNavigation';
 import Searcher from './searcher';
 
 type Props = {
@@ -29,8 +29,11 @@ export default function AppHeader({
         <View style={{ flex: 1 }}>
           <Text style={STYLES.title}>StudentsJobs</Text>
         </View>
-
-        <Ionicons name="reorder-four-outline" size={40} />
+          <IconNavigation
+            icon="reorder-four-outline"
+            destination="Main"
+            size={40}
+          />
       </View>
 
       {/* Search bar */}

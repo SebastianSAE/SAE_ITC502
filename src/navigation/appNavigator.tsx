@@ -3,6 +3,7 @@ import { COLORS } from '../constants/uiDesign';
 import JobsFilterScreen from '../screens/jobsFilter';
 import LoginScreen from '../screens/login';
 import MainScreen from '../screens/mainScreen';
+import SavedScreen from '../screens/savedScreen';
 import SplashScreen from '../screens/splashScreen';
 
 // Define the available screens and their parameters
@@ -11,6 +12,7 @@ export type RootStackParamList = {
   Login: undefined;
   Main: undefined;
   JobsFilter: undefined;
+  Saved: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -44,6 +46,11 @@ export default function AppNavigator() {
       <Stack.Screen
         name="JobsFilter"
         component={JobsFilterScreen}
+      />
+
+      <Stack.Screen
+        name="Saved"
+        component={SavedScreen}
       />
     </Stack.Navigator>
   );

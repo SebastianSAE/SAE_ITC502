@@ -27,6 +27,7 @@ export const STYLES = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
     padding: 24,
+    paddingTop: 70,
     justifyContent: 'center',
     gap: 10,
   },
@@ -102,5 +103,6 @@ export const STYLES = StyleSheet.create({
   width: '100%',
   marginVertical: 10,
 },
+
 
 });
