@@ -1,17 +1,17 @@
 import Slider from '@react-native-community/slider';
-import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { useSearch } from '../config/searchContext';
 import { COLORS, FONTS, SIZES } from '../constants/uiDesign';
 
 export default function SalaryFilter() {
-  const [salary, setSalary] = useState(50);
+  const { salary, setSalary } = useSearch();
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Salary Amount</Text>
 
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <Text style= {styles.subtitle}>Rate per hour</Text>
+        <Text style={styles.subtitle}>Rate per hour</Text>
         <Text style={styles.amount}>${salary}</Text>
       </View>
 
@@ -22,14 +22,11 @@ export default function SalaryFilter() {
         step={1}
         value={salary}
         onValueChange={setSalary}
-        minimumTrackTintColor={COLORS.black}
-        maximumTrackTintColor={COLORS.whitegray}
-        thumbTintColor={COLORS.black}
       />
 
       <View style={styles.labels}>
-        <Text style={styles.label}>$0</Text>
-        <Text style={styles.label}>$100</Text>
+        <Text>$0</Text>
+        <Text>$100</Text>
       </View>
     </View>
   );

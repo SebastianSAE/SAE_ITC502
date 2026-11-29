@@ -31,7 +31,7 @@ export default function AppHeader({
         </View>
           <IconNavigation
             icon="reorder-four-outline"
-            destination="Main"
+            destination="Login"
             size={40}
           />
       </View>

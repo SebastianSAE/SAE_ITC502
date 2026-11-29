@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { StyleSheet, TextInput, View } from 'react-native';
+import { useSearch } from '../config/searchContext';
 import { COLORS, FONTS, SIZES } from '../constants/uiDesign';
 import { RootStackParamList } from '../navigation/appNavigator';
 import IconNavigation from './iconNavigation';
@@ -11,12 +12,15 @@ type Props = {
 };
 
 export default function Searcher({ placeholder, destination }: Props) {
-  
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
-  const handleSearch = () => navigation.navigate(destination);
-  
+  const { searchText, setSearchText } = useSearch();
+
+  const handleSearch = () => {
+    navigation.navigate(destination);
+  };
+
   return (
     <View style={styles.container}>
       <TextInput
@@ -24,6 +28,8 @@ export default function Searcher({ placeholder, destination }: Props) {
         placeholder={placeholder}
         placeholderTextColor={COLORS.blackgray}
         returnKeyType="search"
+        value={searchText}
+        onChangeText={setSearchText}
         onSubmitEditing={handleSearch}
       />
 
@@ -35,6 +41,7 @@ export default function Searcher({ placeholder, destination }: Props) {
     </View>
   );
 }
+
 
 const styles = StyleSheet.create({
   container: {

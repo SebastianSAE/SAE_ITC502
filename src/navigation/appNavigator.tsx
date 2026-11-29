@@ -4,6 +4,7 @@ import JobsFilterScreen from '../screens/jobsFilter';
 import LoginScreen from '../screens/login';
 import MainScreen from '../screens/mainScreen';
 import SavedScreen from '../screens/savedScreen';
+import SearchResultsScreen from '../screens/searchResults';
 import SplashScreen from '../screens/splashScreen';
 
 // Define the available screens and their parameters
@@ -13,6 +14,7 @@ export type RootStackParamList = {
   Main: undefined;
   JobsFilter: undefined;
   Saved: undefined;
+  JobsResults: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -51,6 +53,11 @@ export default function AppNavigator() {
       <Stack.Screen
         name="Saved"
         component={SavedScreen}
+      />
+
+      <Stack.Screen
+        name="JobsResults"
+        component={SearchResultsScreen}
       />
     </Stack.Navigator>
   );

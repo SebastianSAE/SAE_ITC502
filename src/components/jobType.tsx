@@ -1,23 +1,28 @@
-import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSearch } from '../config/searchContext';
 import { COLORS, FONTS, SIZES } from '../constants/uiDesign';
 
-const jobTypes = ['On-site', 'Remote', 'Hybrid'];
+const jobTypes: ('On-site' | 'Remote' | 'Hybrid')[] = [
+  'On-site',
+  'Remote',
+  'Hybrid',
+];
 
 export default function JobTypeFilter() {
-  const [selectedType, setSelectedType] = useState('On-site');
+  const { selectedType, setSelectedType } = useSearch();
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Job type</Text>
-
       <View style={styles.divider} />
 
       {jobTypes.map((type) => (
         <Pressable
           key={type}
           style={styles.option}
-          onPress={() => setSelectedType(type)}
+          onPress={() =>
+            setSelectedType(selectedType === type ? null : type)
+          }
         >
           <View style={styles.radioCircle}>
             {selectedType === type && (

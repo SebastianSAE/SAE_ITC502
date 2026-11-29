@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSearch } from '../config/searchContext';
 import { COLORS, FONTS, SIZES } from '../constants/uiDesign';
 
 type Props = {
@@ -10,14 +11,24 @@ type Props = {
 
 export default function JobOptions({ name, options }: Props) {
   const [visible, setVisible] = useState(false);
-  const [selectedOption, setSelectedOption] = useState(options[0]);
+
+  const {
+    selectedCategory,
+    setSelectedCategory,
+    selectedLocation,
+    setSelectedLocation,
+  } = useSearch();
+
+  // Connect each JobOptions component to its corresponding context value
+  const selectedOption =
+    name === 'Job Category' ? selectedCategory : selectedLocation;
+
+  const setSelectedOption =
+    name === 'Job Category' ? setSelectedCategory : setSelectedLocation;
 
   return (
     <>
-      <Pressable
-        style={styles.card}
-        onPress={() => setVisible(true)}
-      >
+      <Pressable style={styles.card} onPress={() => setVisible(true)}>
         <View style={styles.cardHeader}>
           <Text style={styles.title}>{name}</Text>
           <Ionicons name="arrow-down-outline" size={28} />
@@ -32,7 +43,6 @@ export default function JobOptions({ name, options }: Props) {
       >
         <View style={styles.overlay}>
           <View style={styles.modal}>
-
             <Text style={styles.title}>{name}</Text>
             <View style={styles.divider} />
 
@@ -40,7 +50,11 @@ export default function JobOptions({ name, options }: Props) {
               <Pressable
                 key={option}
                 style={styles.option}
-                onPress={() => setSelectedOption(option)}
+                onPress={() =>
+                  setSelectedOption(
+                    selectedOption === option ? null : option
+                  )
+                }
               >
                 <View style={styles.radioCircle}>
                   {selectedOption === option && (
@@ -58,13 +72,13 @@ export default function JobOptions({ name, options }: Props) {
             >
               <Text style={styles.closeText}>Close</Text>
             </Pressable>
-
           </View>
         </View>
       </Modal>
     </>
   );
 }
+
 
 const styles = StyleSheet.create({
   card: {
