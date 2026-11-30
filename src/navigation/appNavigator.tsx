@@ -1,3 +1,4 @@
+import TermsOfServiceScreen from '@/screens/termsOfService';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { COLORS } from '../constants/uiDesign';
 import JobsFilterScreen from '../screens/jobsFilter';
@@ -15,6 +16,7 @@ export type RootStackParamList = {
   JobsFilter: undefined;
   Saved: undefined;
   JobsResults: undefined;
+  TermsOfService: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -58,6 +60,11 @@ export default function AppNavigator() {
       <Stack.Screen
         name="JobsResults"
         component={SearchResultsScreen}
+      />
+
+      <Stack.Screen
+        name="TermsOfService"
+        component={TermsOfServiceScreen}
       />
     </Stack.Navigator>
   );

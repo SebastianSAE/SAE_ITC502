@@ -1,8 +1,8 @@
 import { Image, Text, View } from 'react-native';
 import { STYLES } from '../constants/uiDesign';
 import { RootStackParamList } from '../navigation/appNavigator';
-import IconNavigation from './iconNavigation';
 import Searcher from './searcher';
+import SettingsMenu from './settingsMenu';
 
 type Props = {
   searchPlaceholder: string;
@@ -29,11 +29,8 @@ export default function AppHeader({
         <View style={{ flex: 1 }}>
           <Text style={STYLES.title}>StudentsJobs</Text>
         </View>
-          <IconNavigation
-            icon="reorder-four-outline"
-            destination="Login"
-            size={40}
-          />
+
+        <SettingsMenu />
       </View>
 
       {/* Search bar */}
