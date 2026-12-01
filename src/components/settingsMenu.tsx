@@ -14,6 +14,11 @@ export default function SettingsMenu() {
 
   const closeMenu = () => setVisible(false);
 
+  const handleProfile = () => {
+    closeMenu();
+    navigation.navigate('Profile');
+  };
+
   const handleLogout = () => {
     closeMenu();
     navigation.reset({
@@ -52,7 +57,7 @@ export default function SettingsMenu() {
           >
             <Pressable
               style={styles.option}
-              onPress={closeMenu}
+              onPress={handleProfile}
             >
               <Ionicons name="person-outline" size={21} color={COLORS.black} />
               <Text style={styles.optionText}>Profile</Text>

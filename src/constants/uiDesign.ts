@@ -53,6 +53,10 @@ export const STYLES = StyleSheet.create({
     gap: 15,
   },
 
+  subtitlecontainer: {
+    paddingTop: 5,
+  },
+
   label: {
     fontFamily: FONTS.medium,
     fontSize: SIZES.body,

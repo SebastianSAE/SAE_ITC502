@@ -1,11 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import {
-    getAuth,
-    // @ts-expect-error Firebase React Native export is missing from some TypeScript declarations
-    getReactNativePersistence,
-    initializeAuth,
+  getAuth,
+  // @ts-expect-error Firebase React Native export is missing from some TypeScript declarations
+  getReactNativePersistence,
+  initializeAuth,
 } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBUZ2iHLaWU-tUoRorRqymoFP0WLDaUprA",
@@ -20,6 +21,8 @@ const firebaseConfig = {
 const app = getApps().length === 0
   ? initializeApp(firebaseConfig)
   : getApp();
+
+export const db = getFirestore(app);
 
 export const auth = (() => {
   try {
