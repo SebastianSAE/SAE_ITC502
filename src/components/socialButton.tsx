@@ -1,24 +1,25 @@
-
 import { FontAwesome, Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { COLORS, FONTS, SIZES } from '../constants/uiDesign';
-import { RootStackParamList } from '../navigation/appNavigator';
 
 type Props = {
   provider: 'Google' | 'Apple';
 };
 
 export default function SocialLoginButton({ provider }: Props) {
-  const navigation =
-    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const handlePress = () => {
+    const url =
+      provider === 'Google'
+        ? 'https://www.gmail.com'
+        : 'https://www.apple.com';
+
+    Linking.openURL(url);
+  };
 
   return (
     <Pressable
       style={styles.button}
-      onPress={() => navigation.navigate('Main')}
+      onPress={handlePress}
     >
       <View style={styles.icon}>
         {provider === 'Google' ? (

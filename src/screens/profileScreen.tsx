@@ -1,23 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
-import {
-    Alert,
-    Image,
-    Modal,
-    Pressable,
-    ScrollView,
-    Text,
-    View,
-} from 'react-native';
-
+import { Alert, Image, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import Header from '../components/header';
 import TextInputButton from '../components/inputButton';
 import LowBar from '../components/lowbar';
 import { auth, db } from '../config/firebase';
 import { COLORS, FONTS, SIZES, STYLES } from '../constants/uiDesign';
-
-import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 const states = [
   'New South Wales',
@@ -50,8 +40,11 @@ export default function ProfileScreen() {
   const [workRight, setWorkRight] = useState('');
 
   const [profileImage, setProfileImage] = useState<string | null>(null);
+  const [resumeImage, setResumeImage] = useState<string | null>(null);
+
   const [selectionField, setSelectionField] =
     useState<SelectionField>(null);
+
   const [saving, setSaving] = useState(false);
 
   // Load the user's saved profile from Firestore
@@ -80,8 +73,8 @@ export default function ProfileScreen() {
         console.log('Firebase error message:', error.message);
 
         Alert.alert(
-            'Save Error',
-            `${error.code}\n${error.message}`,
+          'Load Error',
+          `${error.code}\n${error.message}`,
         );
       }
     };
@@ -126,7 +119,7 @@ export default function ProfileScreen() {
     }
   };
 
-  // Select profile picture (local only, not uploaded)
+  // Select profile picture from the gallery
   const openImagePicker = async () => {
     const permission =
       await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -151,13 +144,37 @@ export default function ProfileScreen() {
     }
   };
 
+  // Take a photo of the resume using the camera
+  const takeResumePhoto = async () => {
+    const permission =
+      await ImagePicker.requestCameraPermissionsAsync();
+
+    if (!permission.granted) {
+      Alert.alert(
+        'Permission required',
+        'Please allow camera access to take a photo of your resume.',
+      );
+      return;
+    }
+
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      quality: 0.8,
+    });
+
+    if (!result.canceled) {
+      setResumeImage(result.assets[0].uri);
+    }
+  };
+
   const selectionOptions =
     selectionField === 'state' ? states : workRights;
 
   const selectionTitle =
     selectionField === 'state' ? 'Select State' : 'Select Work Rights';
 
-  // Selecting an option no longer closes the menu
+  // Select an option
   const selectOption = (option: string) => {
     if (selectionField === 'state') {
       setState(option);
@@ -206,7 +223,9 @@ export default function ProfileScreen() {
               </View>
             </Pressable>
 
-            <Text style={styles.pictureHint}>Change profile picture</Text>
+            <Text style={styles.pictureHint}>
+              Change profile picture
+            </Text>
 
             {/* Profile Information */}
             <View style={styles.inputGroup}>
@@ -252,6 +271,7 @@ export default function ProfileScreen() {
                 >
                   {state || 'Select your state'}
                 </Text>
+
                 <Ionicons
                   name="chevron-down"
                   size={20}
@@ -273,15 +293,13 @@ export default function ProfileScreen() {
                 >
                   {workRight || 'Select your work rights'}
                 </Text>
+
                 <Ionicons
                   name="chevron-down"
                   size={20}
                   color={COLORS.blackgray}
                 />
               </Pressable>
-            </View>
-            <View style={STYLES.subtitlecontainer}>
-                <Text style={STYLES.title} > Resume </Text>
             </View>
 
             {/* Profile Buttons */}
@@ -298,13 +316,34 @@ export default function ProfileScreen() {
 
               <Pressable
                 style={styles.actionButton}
-                onPress={() => {}}
+                onPress={takeResumePhoto}
               >
                 <Text style={styles.actionButtonText}>
                   + Add resume
                 </Text>
               </Pressable>
             </View>
+
+            {/* Resume Photo Preview */}
+            {resumeImage && (
+              <View style={styles.resumePreview}>
+                <Text style={styles.label}>Resume photo</Text>
+
+                <Image
+                  source={{ uri: resumeImage }}
+                  style={styles.resumeImage}
+                  resizeMode="contain"
+                />
+
+                <Pressable
+                  onPress={() => setResumeImage(null)}
+                >
+                  <Text style={styles.removeResumeText}>
+                    Remove photo
+                  </Text>
+                </Pressable>
+              </View>
+            )}
           </View>
         </View>
       </ScrollView>
@@ -435,11 +474,11 @@ const styles = {
     color: COLORS.blackgray,
   },
   buttonsContainer: {
-  flexDirection: 'row' as const,
-  gap: 12,
-  marginTop: 25,
-  alignItems: 'center' as const,
-},
+    flexDirection: 'row' as const,
+    gap: 12,
+    marginTop: 25,
+    alignItems: 'center' as const,
+  },
   actionButton: {
     flex: 1,
     backgroundColor: COLORS.black,
@@ -451,6 +490,23 @@ const styles = {
     fontFamily: FONTS.medium,
     fontSize: SIZES.body,
     color: COLORS.white,
+  },
+  resumePreview: {
+    alignItems: 'center' as const,
+    marginTop: 20,
+  },
+  resumeImage: {
+    width: 180,
+    height: 240,
+    marginTop: 10,
+    borderRadius: 10,
+  },
+  removeResumeText: {
+    fontFamily: FONTS.medium,
+    fontSize: SIZES.body,
+    color: COLORS.blackgray,
+    marginTop: 10,
+    textDecorationLine: 'underline' as const,
   },
   overlay: {
     flex: 1,
@@ -497,6 +553,5 @@ const styles = {
     fontSize: SIZES.body,
     color: COLORS.white,
   },
-
-  
 };
+

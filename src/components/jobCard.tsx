@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSavedJobs } from '../config/savedJobsContext';
 import { COLORS, FONTS, SIZES, STYLES } from '../constants/uiDesign';
 
@@ -121,12 +121,21 @@ export default function JobCard({
               </Text>
             </ScrollView>
 
-            <Pressable
-              style={styles.closeButton}
-              onPress={() => setVisible(false)}
-            >
-              <Text style={styles.closeText}>Close</Text>
-            </Pressable>
+            <View style={styles.modalButtons}>
+              <Pressable
+                style={styles.closeButton}
+                onPress={() => setVisible(false)}
+              >
+                <Text style={styles.closeText}>Close</Text>
+              </Pressable>
+
+              <Pressable
+                style={styles.applyButton}
+                onPress={() => Linking.openURL('https://www.google.com')}
+              >
+                <Text style={styles.applyText}>Apply in company page</Text>
+              </Pressable>
+            </View>
           </View>
         </View>
       </Modal>
@@ -197,12 +206,34 @@ const styles = StyleSheet.create({
     marginTop: 15,
     lineHeight: 24,
   },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 10,
+  },
+
   closeButton: {
+    flex: 1,
     backgroundColor: COLORS.black,
     padding: 12,
     borderRadius: 10,
     alignItems: 'center',
-    marginTop: 10,
+    justifyContent: 'center',
+  },
+
+  applyButton: {
+    flex: 2,
+    backgroundColor: COLORS.background,
+    padding: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  applyText: {
+    color: COLORS.white,
+    fontFamily: FONTS.medium,
+    fontSize: SIZES.body,
   },
   closeText: {
     color: COLORS.white,
