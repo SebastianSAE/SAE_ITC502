@@ -1,3 +1,4 @@
+import PasswordScreen from '@/screens/forgotPasswordScreen';
 import ProfileScreen from '@/screens/profileScreen';
 import TermsOfServiceScreen from '@/screens/termsOfService';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -19,6 +20,7 @@ export type RootStackParamList = {
   JobsResults: undefined;
   TermsOfService: undefined;
   Profile: undefined;
+  Password: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -72,6 +74,11 @@ export default function AppNavigator() {
       <Stack.Screen
         name="Profile"
         component={ProfileScreen}
+      />
+
+      <Stack.Screen
+        name="Password"
+        component={PasswordScreen}
       />
     </Stack.Navigator>
   );

@@ -170,9 +170,14 @@ export default function LoginScreen() {
 
         {/* SIGN UP MESSAGE */}
         <View style={STYLES.footerContainer}>
-          <Text style={[STYLES.footerText, { marginBottom: 10 }]}>
-            Forgot your password?
-          </Text>
+          <Pressable
+            onPress={() => navigation.navigate('Password')}
+            style={{ marginBottom: 10 }}
+          >
+            <Text style={STYLES.footerText}>
+              Forgot your password?
+            </Text>
+          </Pressable>
 
           <Text style={STYLES.subtitle}>
             New user? Create an Account
