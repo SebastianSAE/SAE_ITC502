@@ -88,8 +88,7 @@ export default function ProfileScreen() {
 
     if (!user) {
       Alert.alert('Login required', 'Please log in to save your profile.');
-      return;
-    }
+      return;    }
 
     try {
       setSaving(true);
