@@ -73,20 +73,19 @@ The application includes the following functionalities:
 
 The application contains the following main screens:
 
+
 | Screen | Description |
 |---|---|
-| Splash Screen | Displays the application introduction before accessing the main interface.<br>
-<p align="center">
-  <img src="assets/images/splashscreen.jpeg" width="140" alt="Splash Screen">
-</p> |
-| Login Screen | Allows existing users to access their accounts.<br><br>![Login Screen](assets/images/login.jpeg) |
-| Main Screen | Displays available job opportunities and recent listings.<br><br>![Main Screen](assets/images/main.jpeg) |
-| Jobs Filter | Allows users to select their preferred job search criteria.<br><br>![Filter Screen](assets/images/searcher.jpeg) |
-| Search Results | Displays job listings matching the selected search criteria and filters.<br><br>![Results Screen](assets/images/searchresults.jpeg) |
-| Jobs Card | Displays all the job information and allows to apply for the position in the company page.<br><br>![Job Card](assets/images/jobcard.jpeg) |
-| Saved Jobs | Shows the opportunities saved by the user.<br><br>![SavedJobs Screen](assets/images/savedjobs.jpeg) |
-| Profile | Allows users to manage their personal and professional information.<br><br>![Profile Screen](assets/images/profile.jpeg) |
-| Terms of Service | Displays the application's terms and conditions.<br><br>![Terms of Service](assets/images/termsofservice.jpeg) |
+| **Splash Screen** | Displays the application introduction before accessing the main interface.<br><br><p align="center"><img src="assets/images/splashscreen.jpeg" width="180" alt="Splash Screen"></p> |
+| **Login Screen** | Allows existing users to access their accounts.<br><br><p align="center"><img src="assets/images/login.jpeg" width="180" alt="Login Screen"></p> |
+| **Main Screen** | Displays available job opportunities and recent listings.<br><br><p align="center"><img src="assets/images/main.jpeg" width="180" alt="Main Screen"></p> |
+| **Jobs Filter** | Allows users to select their preferred job search criteria.<br><br><p align="center"><img src="assets/images/searcher.jpeg" width="180" alt="Jobs Filter"></p> |
+| **Search Results** | Displays job listings matching the selected search criteria and filters.<br><br><p align="center"><img src="assets/images/searchresults.jpeg" width="180" alt="Search Results"></p> |
+| **Jobs Card** | Displays job information and allows users to apply through the company page.<br><br><p align="center"><img src="assets/images/jobcard.jpeg" width="180" alt="Job Card"></p> |
+| **Saved Jobs** | Shows the opportunities saved by the user.<br><br><p align="center"><img src="assets/images/savedjobs.jpeg" width="180" alt="Saved Jobs"></p> |
+| **Profile** | Allows users to manage their personal and professional information.<br><br><p align="center"><img src="assets/images/profile.jpeg" width="180" alt="Profile"></p> |
+| **Terms of Service** | Displays the application's terms and conditions.<br><br><p align="center"><img src="assets/images/termsofservice.jpeg" width="180" alt="Terms of Service"></p> |
+
 
 ## 5. Project Structure
 
