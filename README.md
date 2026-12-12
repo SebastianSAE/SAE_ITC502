@@ -101,13 +101,13 @@ The main application files are located in the `src` directory.
 
 The project also contains the application entry point (`App.tsx`), assets, and configuration files required by Expo.
 
-## 9. Project Status
+## 6. Project Status
 
 The first complete version of Student Jobs has been developed and tested.
 
 The application includes its main screens, navigation, authentication, job listings, search and filtering functionality, saved jobs, and user profile management.
 
-The project is ready for APK generation and further testing on Smarthphones.
+The project is ready for APK generation and further testing on Smarthphones. Finally, the list of technologies and dependencies used in this project can be found in the Wiki.
 
 ---
 
