@@ -75,7 +75,7 @@ The application contains the following main screens:
 
 | Screen | Description |
 |---|---|
-| Splash Screen | Displays the application introduction before accessing the main interface.<br><br>![Splash Screen](assets/images/splashscreen.jpeg) |
+| Splash Screen | Displays the application introduction before accessing the main interface.<br>!<img src="assets/images/splashscreen.jpeg" width="280" alt="Splash Screen"> |
 | Login Screen | Allows existing users to access their accounts.<br><br>![Login Screen](assets/images/login.jpeg) |
 | Main Screen | Displays available job opportunities and recent listings.<br><br>![Main Screen](assets/images/main.jpeg) |
 | Jobs Filter | Allows users to select their preferred job search criteria.<br><br>![Filter Screen](assets/images/searcher.jpeg) |
